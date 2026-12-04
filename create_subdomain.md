@@ -23,7 +23,7 @@ Before Nginx can serve a subdomain, the internet needs to know which server IP a
 
 ## Phase 2: Prepare the Web Directory (Linux Server)
 
-Create a dedicated folder to store the files for this subdomain and set standard permissions so Nginx can read them.
+Create a dedicated folder to store the files for this subdomain and set standard permissions so you can edit files and Nginx can read them.
 
 1. **Create the directory:**
    ```bash
@@ -35,6 +35,13 @@ Create a dedicated folder to store the files for this subdomain and set standard
    sudo chown -R USER:USER /var/www/demo.sahanaya.net
    sudo chmod -R 755 /var/www/demo.sahanaya.net
    ```
+
+   <details>
+   <summary><strong>Teaching Note: How <code>chown</code> and <code>chmod 755</code> work together</strong></summary>
+
+   * **`sudo chown -R $USER:$USER ...`** transfers ownership of the folder from `root` to your current user (`$USER`), allowing you to create and edit files without needing `sudo` every time.
+   * **`sudo chmod -R 755 ...`** sets read/write/execute permissions (`7` = `rwx` for the owner; `5` = `r-x` for the group and everyone else). Because Nginx runs as the `www-data` user (part of "everyone else"), the `5` (`r-x`) ensures Nginx can read and serve your web files without being able to modify them.
+   </details>
 
 3. **Create a test webpage:**
    ```bash
