@@ -32,7 +32,7 @@ Create a dedicated folder to store the files for this subdomain and set standard
 
 2. **Set ownership and permissions:**
    ```bash
-   sudo chown -R USER:USER /var/www/demo.sahanaya.net
+   sudo chown -R $USER:$USER /var/www/demo.sahanaya.net
    sudo chmod -R 755 /var/www/demo.sahanaya.net
    ```
 
